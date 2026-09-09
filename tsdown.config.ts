@@ -72,7 +72,7 @@ function inlineCss(pluginId: string): BuildPlugin {
 
 export default [
   {
-    entry: { index: "src/index.ts" },
+    entry: { index: "src/index.ts", maintenance: "src/maintenance.ts" },
     outDir: "lib",
     format: "esm",
     platform: "node",

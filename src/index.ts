@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import type { Context } from "@deepseek-ai/cordis";
 import type {} from "@deepseek-ai/dsh-llm";
 import type {} from "@deepseek-ai/dsh-settings";
+import type {} from '@deepseek-ai/dsh-agent';
 import {
   ActionRegistry,
   PanelRuntime,
@@ -45,6 +46,8 @@ import {
   type SkillRoot,
 } from "./host/skill-source-adapter.js";
 import { parseRuntimeResourceId, ResourceManagementService } from "./host/service.js";
+import { ResourceManagementHost } from './host/public-service.js';
+import { PackageTransactions } from './host/package-transactions.js';
 
 interface WebServerLike {
   register(route: {
@@ -138,6 +141,17 @@ export async function apply(ctx: HostContext): Promise<void> {
   const categories = new ResourceCategories(connection, { plugin: pluginCatalog, skill: skillCatalog });
   const models = new DshModelCatalogAdapter(() => ctx.get("llm"));
   const service = new ResourceManagementService({ catalog, runtime, control, categories, models });
+  const packages = new PackageTransactions(dshHome(), profileName(), process.argv[1]!, ctx.loader,
+    () => {
+      const agents = ctx.get('agents') as unknown as { list(): { status: string }[] } | undefined;
+      return agents !== undefined && agents.list().every(agent => agent.status === 'idle');
+    });
+  await packages.ready;
+  ctx.on('agent/request', async (_payload, next) => {
+    if (packages.changing) throw new Error('Plugin package maintenance is in progress');
+    return next();
+  });
+  new ResourceManagementHost(ctx, service, packages);
 
   ctx.effect(() => ctx.webServer.register({
     kind: "exact",
@@ -152,6 +166,8 @@ export async function apply(ctx: HostContext): Promise<void> {
 }
 
 export { dispatchManagementRequest } from "./host/api.js";
+export { ResourceManagementHost } from './host/public-service.js';
+export { PackageTransactions } from './host/package-transactions.js';
 export {
   exportLegacyPanelValues,
   migrateLegacyPanelValues,

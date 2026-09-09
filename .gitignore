@@ -3,5 +3,6 @@ lib/
 *.tgz
 !vendor/*.tgz
 coverage/
+.artifacts/
 *.log
 

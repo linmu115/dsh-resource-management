@@ -1,6 +1,6 @@
 {
   "name": "dsh-resource-management",
-  "version": "0.3.8-dev.1",
+  "version": "0.3.8-dev.2",
   "description": "Unified native DSH Plugin and Skill resource management",
   "type": "module",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "./package.json": "./package.json"
   },
   "engines": {
-    "node": ">=22"
+    "node": "^22.19.0 || >=24"
   },
   "dsh": {
     "bundle": {
@@ -41,23 +41,20 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "*",
-    "@deepseek-ai/dsh-credentials": "*",
-    "@deepseek-ai/dsh-host-webserver": "*",
-    "@deepseek-ai/dsh-llm": "*",
-    "@deepseek-ai/dsh-settings": "*",
-    "@deepseek-ai/dsh-skill": "*",
+    "@deepseek-ai/dsh-credentials": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-settings": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-skill": "0.1.5-rc.2",
     "dsh-better-sidebar": "*",
     "react": "*",
-    "react-dom": "*"
+    "react-dom": "*",
+    "@deepseek-ai/dsh-web": "0.1.5-rc.2"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
       "optional": true
     },
     "@deepseek-ai/dsh-credentials": {
-      "optional": true
-    },
-    "@deepseek-ai/dsh-host-webserver": {
       "optional": true
     },
     "@deepseek-ai/dsh-llm": {
@@ -71,6 +68,9 @@
     },
     "dsh-better-sidebar": {
       "optional": true
+    },
+    "@deepseek-ai/dsh-web": {
+      "optional": true
     }
   },
   "dependencies": {
@@ -79,12 +79,12 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.0.2",
-    "@deepseek-ai/dsh-agent": "^0.1.2-rc.1",
-    "@deepseek-ai/dsh-invariants": "0.1.2-rc.1",
-    "@deepseek-ai/dsh-llm": "0.1.2-rc.1",
-    "@deepseek-ai/dsh-scope": "0.1.2-rc.1",
-    "@deepseek-ai/dsh-session": "0.1.2-rc.1",
-    "@deepseek-ai/dsh-settings": "0.1.2-rc.1",
+    "@deepseek-ai/dsh-agent": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-invariants": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-llm": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-scope": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-session": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-settings": "0.1.5-rc.2",
     "@linmu/dsh-management-kit": "file:vendor/linmu-dsh-management-kit-0.2.1.tgz",
     "@types/node": "^24.3.0",
     "@types/react": "~18.3.1",
@@ -93,7 +93,9 @@
     "react-dom": "^18.2.0",
     "tsdown": "^0.22.2",
     "typescript": "^5.9.2",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.8",
+    "@deepseek-ai/dsh-session-projection": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-system-prompt": "0.1.5-rc.2"
   },
   "packageManager": "pnpm@11.19.0",
   "repository": {

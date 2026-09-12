@@ -38,7 +38,7 @@ export class PackageTransactions {
   private async load() {
     const cliFile = await realpath(this.cli);
     const cliPackage = parse(await readFile(join(dirname(dirname(cliFile)), 'package.json'), 'utf8'));
-    if (cliPackage.name !== '@deepseek-ai/dsh' || cliPackage.version !== '0.1.2-rc.1') throw new Error('Package management requires the verified official RC1 CLI');
+    if (cliPackage.name !== '@deepseek-ai/dsh' || cliPackage.version !== '0.1.5-rc.2') throw new Error('Package management requires the pinned DSH 0.1.5-rc.2 CLI');
     this.cli = cliFile;
     await mkdir(this.directory, { recursive: true });
     if (!this.offline) await writeFile(join(this.directory, 'runtime.json'), JSON.stringify({ home: this.home, profile: this.profile, cli: this.cli, pid: process.pid }));

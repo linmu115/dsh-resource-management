@@ -24,7 +24,7 @@ describe("bundled panel-builder Skill", () => {
     expect(packageJson.files).toEqual(expect.arrayContaining([".codex-plugin", "skills"]));
     expect(pluginJson.skills).toBe("./skills/");
     expect(pluginJson.version).toBe(packageJson.version);
-    expect(new Set(Object.values(packageJson.peerDependencies))).toEqual(new Set(["*"]));
+    expect(new Set(Object.entries(packageJson.peerDependencies).filter(([name]) => name.startsWith("@deepseek-ai/dsh")).map(([, value]) => value))).toEqual(new Set(["0.1.5-rc.2"]));
   });
 
   it("is discoverable by the Manager Skill catalog and ships a valid Contract v2 template", async () => {

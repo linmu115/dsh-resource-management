@@ -1,6 +1,6 @@
 {
   "name": "dsh-resource-management",
-  "version": "0.3.8-dev.3",
+  "version": "0.3.8-dev.4",
   "description": "Unified native DSH Plugin and Skill resource management",
   "type": "module",
   "license": "MIT",
@@ -45,7 +45,7 @@
     "@deepseek-ai/dsh-llm": "0.1.5-rc.2",
     "@deepseek-ai/dsh-settings": "0.1.5-rc.2",
     "@deepseek-ai/dsh-skill": "0.1.5-rc.2",
-    "dsh-better-sidebar": "* || 0.19.2-rc2compat.1",
+    "dsh-better-sidebar": "^0.18.0 || ^0.19.1 || 0.19.2-rc2compat.1",
     "react": "*",
     "react-dom": "*",
     "@deepseek-ai/dsh-web": "0.1.5-rc.2"

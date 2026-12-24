@@ -36,3 +36,8 @@ pnpm check
 ```
 
 发布前由 Maintenance 生成单一 `dsh-resource-management-<version>.tgz`，再通过目标 DSH profile 的 Generation 激活。
+
+
+## 许可协议
+
+本项目的原创内容采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。第三方代码、数据及其他素材沿用各自的许可条款。

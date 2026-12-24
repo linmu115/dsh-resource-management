@@ -3,7 +3,7 @@
   "version": "0.3.8-dev.1",
   "description": "Unified native DSH Plugin and Skill resource management",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
